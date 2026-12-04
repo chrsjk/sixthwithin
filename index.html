@@ -120,7 +120,7 @@ body.ready .top, body.ready .foot, body.ready .mail { opacity: 1; }
 .name { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; visibility: hidden; }
 .name.on { visibility: visible; }
 .name .nm { font: var(--ld-weight) min(15vw, 26vh)/1 var(--ld-face); letter-spacing: var(--ld-track); color: var(--fg); white-space: pre; }
-.name .dot { position: absolute; left: 0; top: 0; border-radius: 50%; background: var(--fg); }
+.name .dot { position: absolute; left: 0; top: 0; background: var(--fg); }
 
 /* Projects switched off (SHOW_WORK = false): the film and the header alone */
 body.no-work .gallery, body.no-work .foot, body.no-work #indexBtn { display: none; }
@@ -380,7 +380,7 @@ const play = v => { if (!reduce) v.play().catch(() => {}); };
     const probe = document.createElement("span"); probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline;";
     ni.after(probe); const bY = probe.getBoundingClientRect().top; probe.remove();
     const r = ni.getBoundingClientRect();
-    return { x: r.left + (x0 + x1 + 1) / 2 - ox, y: bY + (top + bot + 1) / 2 - base, d: Math.max(x1 - x0 + 1, bot - top + 1) * 1.1 };   /* a round dot of the square one's weight */
+    return { x: r.left + (x0 + x1 + 1) / 2 - ox, y: bY + (top + bot + 1) / 2 - base, d: Math.max(x1 - x0 + 1, bot - top + 1) };   /* a square dot, the size of the face's own */
   }
   function placeDot(t) { dotEl.style.width = dotEl.style.height = t.d + "px"; dotEl.style.transform = `translate(${t.x - t.d / 2}px,${t.y - t.d / 2}px)`; }
   addEventListener("resize", () => { if (!named) return; const t = tittle(); if (t) placeDot(t); });
@@ -391,10 +391,10 @@ const play = v => { if (!reduce) v.play().catch(() => {}); };
     else letters.push(n);
   }
   const iAt = letters.indexOf(ni);
-  /* One unbroken camera move, at normal playing speed. The film's frame rounds into a porthole with the
-     film still running inside it, and the camera pulls back from it in a single breath. As it pulls back,
-     "Christian" grows in around the porthole, letter by letter outwards from the i, the i's stem first;
-     in the last stretch the film sinks into ink, and the porthole settles as the dot on the i. */
+  /* One unbroken camera move, at normal playing speed. The film's frame squares up with the film still
+     running inside it, and the camera pulls back from it in a single breath. As it pulls back,
+     "Christian" grows in around the square, letter by letter outwards from the i, the i's stem first;
+     in the last stretch the film sinks into ink, and the square settles as the dot on the i. */
   function collapse() {
     if (collapsing) return; collapsing = true;
     const fr = frameEl.getBoundingClientRect(), W = fr.width, H = fr.height, fc = [fr.left + W / 2, fr.top + H / 2];
@@ -413,15 +413,15 @@ const play = v => { if (!reduce) v.play().catch(() => {}); };
       const p = Math.min(1, (now - t0) / D), e = (1 - Math.cos(Math.PI * p)) / 2;   /* a gentle glide, no rush in the middle */
       /* size shrinks at an even pace on a log scale (a camera pulling back), the shape turns round early */
       const size = Math.exp(s0 + (s1 - s0) * e), a = Math.exp(a0 * (1 - sstep(0, .5, e)));
-      const w = size * Math.sqrt(a), h = size / Math.sqrt(a), r = sstep(.05, .5, e);
+      const w = size * Math.sqrt(a), h = size / Math.sqrt(a);
       const cx = fc[0] + (t.x - fc[0]) * e, cy = fc[1] + (t.y - fc[1]) * e;
-      Object.assign(frameEl.style, { left: cx + "px", top: cy + "px", width: w + "px", height: h + "px", borderRadius: (Math.min(w, h) / 2) * r + "px" });
+      Object.assign(frameEl.style, { left: cx + "px", top: cy + "px", width: w + "px", height: h + "px" });
       ink.style.opacity = String(sstep(.52, .94, e));
-      /* the name rides the same camera: scaled about the dot so the dot always sits under the porthole */
+      /* the name rides the same camera: scaled about the dot so the dot always sits under the square */
       nameEl.style.transform = `translate(${cx - t.x}px,${cy - t.y}px) scale(${size / t.d})`;
       letters.forEach((l, k) => { const at = .34 + .06 * Math.abs(k - iAt); l.style.opacity = String(sstep(at, at + .26, e)); });
       if (p < 1) { requestAnimationFrame(frame); return; }
-      /* hand-over: the inked porthole and the name's dot are the same place, size and colour */
+      /* hand-over: the inked square and the name's dot are the same place, size and colour */
       dotEl.style.visibility = ""; frameEl.style.visibility = "hidden"; vid.pause(); hi.pause();
       nameEl.style.transform = "none"; named = true; document.body.classList.add("named");
     })(t0);
