@@ -358,7 +358,7 @@ const play = v => { if (!reduce) v.play().catch(() => {}); };
     frameEl.append(vid, hi); document.body.classList.add("signed", "ready", "on-film"); el.classList.add("done");
     /* the film lands in its frame and plays a while, then becomes the dot of the name */
     landed = performance.now();
-    if (!reduce) { play(hiOn ? hi : vid); setTimeout(collapse, 1200); }
+    if (!reduce) { play(hiOn ? hi : vid); setTimeout(collapse, 500); }
   };
   const nameEl = $("#nameEl"), nm = nameEl.querySelector(".nm"), ni = nameEl.querySelector(".ni"), dotEl = nameEl.querySelector(".dot");
   let collapsing = false, named = false;
