@@ -119,7 +119,7 @@ body.ready .top, body.ready .foot, body.ready .mail { opacity: 1; }
    the round dot sits where the i's own (square) dot would be, measured from the glyph. */
 .name { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; visibility: hidden; }
 .name.on { visibility: visible; }
-.name .nm { font: var(--ld-weight) min(15vw, 26vh)/1 var(--ld-face); letter-spacing: var(--ld-track); color: var(--fg); white-space: pre; }
+.name .nm { font: var(--ld-weight) min(max(10vw, 48px), 17vh)/1 var(--ld-face); letter-spacing: var(--ld-track); color: var(--fg); white-space: pre; }
 .name .dot { position: absolute; left: 0; top: 0; background: var(--fg); }
 
 /* Projects switched off (SHOW_WORK = false): the film and the header alone */
@@ -408,7 +408,7 @@ const play = v => { if (!reduce) v.play().catch(() => {}); };
     frameEl.append(ink);
     frameEl.style.aspectRatio = "auto"; frameEl.style.zIndex = "2";
     nameEl.style.transformOrigin = `${t.x}px ${t.y}px`;
-    const s0 = Math.log(Math.sqrt(W * H)), s1 = Math.log(t.d), a0 = Math.log(W / H), D = 5600, t0 = performance.now();
+    const s0 = Math.log(Math.sqrt(W * H)), s1 = Math.log(t.d), a0 = Math.log(W / H), D = 7400, t0 = performance.now();
     (function frame(now) {
       const p = Math.min(1, (now - t0) / D), e = (1 - Math.cos(Math.PI * p)) / 2;   /* a gentle glide, no rush in the middle */
       /* size shrinks at an even pace on a log scale (a camera pulling back), the shape turns round early */
@@ -416,7 +416,7 @@ const play = v => { if (!reduce) v.play().catch(() => {}); };
       const w = size * Math.sqrt(a), h = size / Math.sqrt(a);
       const cx = fc[0] + (t.x - fc[0]) * e, cy = fc[1] + (t.y - fc[1]) * e;
       Object.assign(frameEl.style, { left: cx + "px", top: cy + "px", width: w + "px", height: h + "px" });
-      ink.style.opacity = String(sstep(.52, .94, e));
+      ink.style.opacity = String(sstep(.8, .985, e));   /* the film keeps playing as it shrinks, inking only once it is small */
       /* the name rides the same camera: scaled about the dot so the dot always sits under the square */
       nameEl.style.transform = `translate(${cx - t.x}px,${cy - t.y}px) scale(${size / t.d})`;
       letters.forEach((l, k) => { const at = .34 + .06 * Math.abs(k - iAt); l.style.opacity = String(sstep(at, at + .26, e)); });
